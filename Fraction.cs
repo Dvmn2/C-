@@ -1,21 +1,5 @@
 namespace Lab6;
 
-/// <summary>Получение вещественного значения и изменение частей дроби.</summary>
-public interface IFraction
-{
-    /// <summary>Возвращает вещественное значение.</summary>
-    /// <returns>Значение дроби.</returns>
-    double GetValue();
-
-    /// <summary>Устанавливает числитель.</summary>
-    /// <param name="numerator">Новый числитель.</param>
-    void SetNumerator(int numerator);
-
-    /// <summary>Устанавливает знаменатель.</summary>
-    /// <param name="denominator">Новый знаменатель, не равный нулю.</param>
-    void SetDenominator(int denominator);
-}
-
 /// <summary>Дробь с положительным знаменателем.</summary>
 public class Fraction : IFraction, ICloneable
 {
@@ -152,48 +136,4 @@ public class Fraction : IFraction, ICloneable
             checked((int)(sign * numerator / a)),
             checked((int)(sign * denominator / a)));
     }
-}
-
-/// <summary>Дробь, кэширующая вещественное значение.</summary>
-public class CachedFraction : Fraction
-{
-    private double? _cache;
-
-    /// <summary>Создаёт кэширующую дробь.</summary>
-    /// <param name="numerator">Числитель.</param>
-    /// <param name="denominator">Знаменатель.</param>
-    public CachedFraction(int numerator, int denominator)
-        : base(numerator, denominator)
-    {
-    }
-
-    /// <summary>Возвращает значение из кэша, при пустом кэше вычисляет его.</summary>
-    /// <returns>Значение дроби.</returns>
-    public override double GetValue()
-    {
-        if (_cache is null)
-        {
-            Console.WriteLine("  (вычисление значения)");
-            _cache = base.GetValue();
-        }
-
-        return _cache.Value;
-    }
-
-    /// <inheritdoc/>
-    public override void SetNumerator(int numerator)
-    {
-        base.SetNumerator(numerator);
-        _cache = null;
-    }
-
-    /// <inheritdoc/>
-    public override void SetDenominator(int denominator)
-    {
-        base.SetDenominator(denominator);
-        _cache = null;
-    }
-
-    /// <inheritdoc/>
-    public override object Clone() => new CachedFraction(Numerator, Denominator);
 }

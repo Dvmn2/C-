@@ -1,10 +1,5 @@
 namespace Lab6;
 
-/// <summary>Пользователь прервал ввод, чтобы вернуться в меню.</summary>
-public class InputCancelledException : Exception
-{
-}
-
 /// <summary>Чтение данных с консоли с проверкой.</summary>
 public static class InputReader
 {
